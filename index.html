@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>appobang — Ideas to apps</title>
-  <meta name="description" content="appobang designs and builds iOS, Android and web apps, and automation tools for real business workflows. Chennai, India." />
+  <title>appobang · Ideas to apps</title>
+  <meta name="description" content="appobang learns how your business runs on paper, then builds the iOS, Android and web apps that replace it. Chennai, India." />
   <link rel="canonical" href="https://appobang.com/" />
-  <meta property="og:title" content="appobang — Ideas to apps" />
-  <meta property="og:description" content="We design and build iOS, Android and web apps, and automation tools." />
+  <meta property="og:title" content="appobang · Ideas to apps" />
+  <meta property="og:description" content="We learn how your business runs on paper, then build the iOS, Android and web apps that replace it." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://appobang.com/" />
   <meta property="og:image" content="https://appobang.com/assets/og-image.png" />
@@ -15,295 +15,501 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="appobang panda logo with the line: Ideas to apps." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#000000" />
-  <link rel="icon" href="favicon.png" />
-
-  <link rel="preload" href="/fonts/Oduda-Bold-Demo.otf" as="font" type="font/otf" crossorigin />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="preload" href="/fonts/AppobangRound-Bold.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site/base.css" />
   <style>
-    @font-face {
-      font-family: 'Oduda';
-      src: url('/fonts/Oduda-Bold-Demo.otf') format('opentype');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
+    /* Hallmark · v5 Combined · idea: "drag the register into the app, see where the time goes, pull a record, follow the four steps" · hero: the paper-to-app wipe (v3) with the peeking panda (v1) */
+    /* critique: black hero and black patches on a white page, no accent hue; one primary button style; motion is transform, opacity and clip only, and stops for reduced motion; every section reads with scripting off. */
+
+    /* Hero (from v2): words come out of a blur; the panda's eyes follow the pointer */
+    .split .w { display: inline-block; }
+    .motion .split .w { opacity: 0; filter: blur(12px); transform: translateY(.18em); transition: opacity .7s var(--ease-out), filter .8s var(--ease-out), transform .8s var(--ease-out); transition-delay: calc(var(--i) * 70ms); }
+    .motion .split.in .w { opacity: 1; filter: blur(0); transform: none; }
+
+    .top.ink { background: var(--color-ground); }
+    .hero { padding-block: clamp(24px, 4vw, 56px) clamp(56px, 7vw, 96px); }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+    .hero h1 { font-size: clamp(3.4rem, 8vw, 7.2rem); line-height: .94; }
+    .hero h1 .o { display: inline-block; }
+    .motion .hero h1 .o { animation: bounce 1.2s .4s var(--ease-pop) both; }
+    @keyframes bounce { 0% { transform: translateY(-60px) scale(.6); opacity: 0; } 60% { transform: translateY(6px) scale(1.05); opacity: 1; } 100% { transform: none; } }
+    .hero .lede { margin-top: 28px; max-width: 36ch; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--color-muted); }
+    .hero .lede strong { color: var(--color-ink); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .motion .hero .lede, .motion .hero .actions { animation: rise .9s .45s var(--ease-out) both; }
+    .hero .figure { position: relative; }
+    .motion .hero .figure { animation: rise 1s .2s var(--ease-out) both; }
+    /* the panda (from v1) peeks over the wipe's top edge */
+    .peek { position: absolute; z-index: 2; right: 7%; top: 0; width: clamp(72px, 9vw, 116px); translate: 0 -62%; rotate: 8deg; pointer-events: none; }
+    .motion .peek { animation: peek 1.1s 1s var(--ease-pop) both; }
+    @keyframes peek { from { opacity: 0; transform: translateY(40px) rotate(-10deg); } to { opacity: 1; transform: none; } }
+
+    /* Hairline figures (from v1 and v2) */
+    [data-hl-stage] { width: 100%; }
+    [data-hl-stage] svg { display: block; width: 100%; height: auto; }
+    .story h2, .build h2, .work h2 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); max-width: 16ch; }
+    .read { margin-top: 24px; display: inline-flex; gap: 10px; align-items: center; padding: 8px 16px; border: 1px solid var(--color-line); border-radius: var(--r-pill); color: var(--color-muted); }
+    .read output { color: var(--color-ink); font-variant-numeric: tabular-nums; min-width: 4ch; }
+
+    /* Where the time goes (from v2): the pillar field, on a black patch */
+    .field { padding-block: clamp(80px, 10vw, 130px); }
+    .field .wrap, .tray .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+    .field h2, .tray h2 { font-size: clamp(2.4rem, 5.6vw, 4.6rem); max-width: 14ch; }
+    .field p:not(.read), .tray p:not(.read) { margin-top: 20px; color: var(--color-muted); max-width: 40ch; font-size: 1.15rem; }
+
+    /* Your records (from v1): the tray of record cards */
+    .tray { padding-block: clamp(110px, 12vw, 160px) clamp(40px, 6vw, 80px); }
+    .tray .wrap > div:first-child { order: 2; }
+    .tray .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+
+    /* Patches (from v3): black sections with a soft wavy edge that drifts */
+    .patch { position: relative; }
+    .patch::before, .patch::after { content: ""; position: absolute; left: 0; right: 0; height: 60px; background: oklch(0% 0 0); -webkit-mask: var(--edge) repeat-x 0 0 / 600px 60px; mask: var(--edge) repeat-x 0 0 / 600px 60px; pointer-events: none; z-index: 1; }
+    .patch::after { bottom: -59px; transform: scaleY(-1); }
+    .patch::before { top: -59px; }
+    .patch { --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60'%3E%3Cpath d='M0%2060V28C75%204%20225%204%20300%2028S525%2052%20600%2028V60z'/%3E%3C/svg%3E"); }
+    .motion .patch::before { animation: drift 24s linear infinite; }
+    .motion .patch::after { animation: drift 30s linear infinite reverse; }
+    @keyframes drift { to { -webkit-mask-position: 600px 0; mask-position: 600px 0; } }
+
+    /* The paper-to-app wipe (from v3) */
+    .wipe { position: relative; aspect-ratio: 5 / 4; border-radius: var(--r-lg); overflow: hidden; background: var(--color-soft); border: 2px solid var(--color-ink); touch-action: pan-y; user-select: none; --x: 50%; }
+    .wipe svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .wipe .after { clip-path: inset(0 0 0 var(--x)); background: var(--color-ink); }
+    .wipe .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 0; }
+    .wipe .handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: var(--color-ink); box-shadow: 0 0 0 2px var(--color-ground); }
+    .wipe .knob { position: absolute; top: 50%; left: 0; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%; background: var(--color-ground); border: 3px solid var(--color-ink); display: grid; place-items: center; cursor: ew-resize; transition: transform .2s var(--ease-pop); }
+    .wipe .knob:hover, .wipe.drag .knob { transform: scale(1.1); }
+    .wipe .knob svg { position: static; width: 34px; height: 34px; }
+    .wipe input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+    .wipe input:focus-visible + .handle .knob { outline: 3px solid var(--color-ink); outline-offset: 4px; }
+    .wipe .tag { position: absolute; bottom: 16px; padding: 6px 14px; border-radius: var(--r-pill); font-family: var(--font-display); font-size: .95rem; background: var(--color-ground); }
+    .wipe .tag.l { left: 16px; border: 2px solid var(--color-ink); }
+    .wipe .tag.r { right: 16px; }
+    .hint { margin-top: 12px; color: var(--color-muted); font-size: .95rem; }
+
+    /* What we work with (from v1): a slow strip; still and wrapped for reduced motion */
+    .strip { border-block: 1px solid var(--color-line); padding-block: 18px; overflow: clip; }
+    .strip ul { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; width: max-content; }
+    .strip li { font-family: var(--font-display); font-size: 1.15rem; padding: 8px 18px; border: 2px solid var(--color-ink); border-radius: var(--r-pill); white-space: nowrap; }
+    .strip li:nth-child(3n+2) { background: var(--color-ink); color: var(--color-ground); }
+    .motion .strip ul { animation: slide 38s linear infinite; }
+    .strip:hover ul { animation-play-state: paused; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* How we work (from v1): the paper form turns into an app, one step per screen */
+    .story { padding-block: clamp(72px, 9vw, 120px) clamp(110px, 12vw, 160px); }
+    .story .sub { margin-top: 16px; color: var(--color-muted); max-width: 46ch; font-size: 1.15rem; }
+    .story .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); margin-top: 56px; }
+    .stage { position: sticky; top: 96px; height: min(78vh, 620px); display: grid; place-items: center; background: var(--color-soft); border-radius: var(--r-lg); }
+    .stage svg { width: min(86%, 380px); height: auto; overflow: visible; }
+    .steps { list-style: none; margin: 0; padding: 0; }
+    .steps li { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding-block: 24px; opacity: .35; transition: opacity .5s var(--ease-out); }
+    .steps li.on, :root:not(.motion) .steps li { opacity: 1; }
+    .steps .n { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--color-ink); color: var(--color-ground); font-family: var(--font-display); font-size: 1.2rem; }
+    .steps h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+    .steps p { color: var(--color-muted); max-width: 40ch; }
+    .st .paper, .st .phone, .st .row, .st .hl, .st .plan, .st .tick, .st .pandaimg { transition: transform .9s var(--ease-out), opacity .6s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+    .st .paper { opacity: 0; transform: rotate(-14deg) translate(-40px, 30px) scale(.8); }
+    .st .phone { opacity: 1; }
+    .st .hl, .st .plan { opacity: 0; }
+    .st[data-step="1"] .paper, .st[data-step="2"] .paper { opacity: 1; transform: none; }
+    .st[data-step="1"] .phone, .st[data-step="2"] .phone { opacity: 0; transform: translateY(40px) scale(.92); }
+    .st[data-step="1"] .hl { opacity: 1; }
+    .st .hl rect { transform-box: fill-box; transform-origin: left; transition: transform 1s .2s var(--ease-out); }
+    .st:not([data-step="1"]) .hl rect { transform: scaleX(0); }
+    .st[data-step="2"] .plan { opacity: 1; }
+    .st .row { opacity: 1; }
+    .st[data-step="1"] .row, .st[data-step="2"] .row { opacity: 0; transform: translateX(30px); }
+    .st[data-step="3"] .row:nth-of-type(2) { transition-delay: .1s; }
+    .st[data-step="3"] .row:nth-of-type(3) { transition-delay: .2s; }
+    .st[data-step="3"] .row:nth-of-type(4) { transition-delay: .3s; }
+    .st .tick { opacity: 1; }
+    .st:not([data-step="4"]) .tick { opacity: 0; transform: scale(.4); }
+    .st .pandaimg { opacity: 1; }
+    .st:not([data-step="4"]) .pandaimg { opacity: 0; transform: translateY(30px); }
+    .st path, .st rect, .st circle, .st line { vector-effect: non-scaling-stroke; }
+
+    /* What we build (from v3): an accordion of real details elements, on a black patch */
+    .build { padding-block: clamp(64px, 8vw, 110px); }
+    .acc { margin-top: 48px; border-top: 2px solid var(--color-ink); }
+    .acc details { border-bottom: 1px solid var(--color-line); }
+    .acc summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 72px minmax(0, 1fr) 48px; gap: 20px; align-items: center; padding-block: 26px; min-height: 44px; border-radius: 12px; }
+    .acc summary::-webkit-details-marker { display: none; }
+    .acc summary h3 { font-size: clamp(1.8rem, 4vw, 3.2rem); transition: transform .4s var(--ease-out); }
+    .acc summary:hover h3 { transform: translateX(10px); }
+    .acc .ico { width: 64px; height: 64px; }
+    .acc .ico * { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .acc .plus { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--color-ink); display: grid; place-items: center; transition: transform .4s var(--ease-pop), background-color .3s var(--ease-out), color .3s var(--ease-out); }
+    .acc .plus svg { width: 20px; height: 20px; }
+    .acc details[open] .plus { transform: rotate(45deg); background: var(--color-ink); color: var(--color-ground); }
+    .acc .body { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding-bottom: 28px; }
+    .acc .body > div { grid-column: 2; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: start; }
+    .acc .body p { max-width: 44ch; color: var(--color-muted); font-size: 1.15rem; }
+    .acc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .acc li { padding: 6px 14px; border: 2px solid var(--color-ink); border-radius: var(--r-pill); font-family: var(--font-display); }
+    .motion .acc details[open] .body > div { animation: rise .5s var(--ease-out) both; }
+
+    /* Selected work (from v2): big names; the line under each draws on hover */
+    .work { padding-block: clamp(110px, 12vw, 160px) clamp(56px, 8vw, 100px); }
+    .rows { margin-top: 40px; }
+    .rows a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: end; padding-block: 32px; text-decoration: none; border-bottom: 1px solid var(--color-line); position: relative; border-radius: 4px; }
+    .rows a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-ink); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out); }
+    .rows a:hover::after, .rows a:focus-visible::after { transform: scaleX(1); }
+    .rows .name { display: block; font-family: var(--font-display); font-size: clamp(3rem, 8vw, 7rem); line-height: .9; transition: transform .5s var(--ease-out); }
+    .rows a:hover .name { transform: translateX(14px); }
+    .rows .kind { color: var(--color-muted); display: block; margin-bottom: 8px; }
+    .rows p { color: var(--color-muted); max-width: 40ch; }
+
+    /* Contact (from v1, with v2's leaning button): the panda peeks over the black band */
+    .call { position: relative; margin-top: clamp(80px, 9vw, 120px); }
+    .call .box { border-radius: var(--r-lg) var(--r-lg) 0 0; padding-block: clamp(72px, 9vw, 120px); }
+    .call h2 { font-size: clamp(2.6rem, 6.4vw, 5.6rem); max-width: 14ch; }
+    .call p { margin-top: 20px; color: var(--color-muted); max-width: 44ch; }
+    .call .peeker { position: absolute; z-index: 1; right: clamp(24px, 10vw, 160px); top: 0; width: clamp(120px, 16vw, 200px); translate: 0 -31%; clip-path: inset(0 0 69% 0); }
+    .motion .call.in .peeker { animation: up 1s .3s var(--ease-pop) both; }
+    @keyframes up { from { transform: translateY(30%); opacity: 0; } to { transform: none; opacity: 1; } }
+    .magnet { transition: transform .35s var(--ease-out); }
+
+    @media (max-width: 900px) {
+      .hero .wrap, .story .grid, .field .wrap, .tray .wrap { grid-template-columns: minmax(0, 1fr); }
+      .hero .figure { margin-top: 56px; }
+      .tray .wrap > div:first-child { order: 0; }
+      .hero .wrap { min-height: 0; }
+      .panda { max-width: 280px; }
+      .stage { position: relative; top: 0; height: 420px; }
+      .steps li { min-height: auto; opacity: 1; }
+      .acc summary { grid-template-columns: 48px minmax(0, 1fr) 44px; }
+      .acc .ico { width: 44px; height: 44px; }
+      .acc .body { grid-template-columns: minmax(0, 1fr); }
+      .acc .body > div { grid-column: 1; }
+      .rows a { grid-template-columns: minmax(0, 1fr); }
     }
-  </style>
-
-  <!-- Nunito for body text; Oduda is a display face, used for headings, buttons and labels -->
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root{
-      --bg:#fff; --fg:#000; --muted:#595959; --line:#e5e5e5;
-      --max:1120px; --radius:28px;
-      --display:'Oduda','Nunito',ui-rounded,system-ui,sans-serif;
-      --text:'Nunito',ui-rounded,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0; background:var(--bg); color:var(--fg);
-      font-family:var(--text); font-size:1rem; line-height:1.6;
-      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-    }
-    h1,h2,h3,.btn,.pill,.tag,.work-name,.num{font-family:var(--display); font-weight:700}
-    :focus-visible{outline:3px solid var(--fg); outline-offset:3px; border-radius:6px}
-
-    /* Layout */
-    .wrap{min-height:100dvh; display:grid; grid-template-rows:auto 1fr auto}
-    header,main,footer{width:100%; display:flex; flex-direction:column; align-items:center}
-    .container{width:100%; max-width:var(--max); padding:20px}
-    header .container, .foot{display:flex; align-items:center; justify-content:space-between; gap:12px}
-
-    /* Brand */
-    .brand{display:flex; align-items:center; min-height:44px; gap:12px; text-decoration:none; color:var(--fg)}
-    .brand-img{height:48px; width:auto; display:block; transition:transform .25s ease}
-    .brand:hover .brand-img{transform:rotate(-2deg) scale(1.03)}
-    nav{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
-
-    /* Buttons */
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:44px;
-      padding:12px 20px; border-radius:var(--radius); background:var(--fg); color:var(--bg);
-      text-decoration:none; border:2px solid var(--fg);
-      transition:transform .18s ease, background .18s ease, color .18s ease;
-    }
-    .btn:hover{background:transparent; color:var(--fg); transform:translateY(-1px)}
-    .btn:active{transform:translateY(1px)}
-    .btn.alt{background:transparent; color:var(--fg)}
-    .btn.alt:hover{background:var(--fg); color:var(--bg)}
-    .btn .arrow{transition:transform .18s ease}
-    .btn:hover .arrow{transform:translateX(3px)}
-
-    /* Hero */
-    .hero{text-align:center; padding-block:clamp(48px, 7vw, 96px) clamp(16px, 3vw, 32px)}
-    .hero h1{margin:0 0 20px; font-size:clamp(2.5rem, 5.25vw, 4.25rem); line-height:1.08; letter-spacing:0.5px}
-    .hero h1 .word{display:inline-block}
-    .mascot{display:block; width:auto; height:88px; margin:0 auto 18px; transition:transform .3s ease}
-    .mascot:hover{transform:rotate(-6deg) translateY(-2px)}
-    .hero p{
-      margin:0 auto 28px; max-width:640px; color:var(--muted);
-      font-size:clamp(1.05rem, 2.2vw, 1.25rem); line-height:1.6;
-    }
-    .hero p strong{color:var(--fg)}
-    .cta{display:flex; gap:12px; flex-wrap:wrap; justify-content:center}
-
-    /* Capability strip */
-    .card{
-      margin:48px auto 0; width:fit-content; max-width:100%;
-      background:#000; border-radius:var(--radius);
-      padding:20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
-    }
-    .pill{
-      border:1px solid #666; color:#fff; border-radius:999px; padding:6px 12px; font-size:.95rem;
-      transition:background .18s ease, color .18s ease, border-color .18s ease;
-    }
-    .pill:hover{background:#fff; color:#000; border-color:#fff}
-
-    /* Sections */
-    .block{padding-block:clamp(32px, 5vw, 56px)}
-    .block h2{margin:0 0 6px; font-size:clamp(1.6rem, 3vw, 2rem); line-height:1.15}
-    .block .sub{margin:0 0 24px; color:var(--muted)}
-    .grid3{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
-    .grid2{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px}
-    .tile{
-      border:1px solid var(--line); border-radius:20px; padding:24px; background:#fff;
-      transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
-    }
-    .tile:hover{border-color:var(--fg); transform:translateY(-3px); box-shadow:0 14px 34px rgba(0,0,0,.08)}
-    .tile h3{margin:0 0 8px; font-size:1.25rem}
-    .tile p{margin:0; color:var(--muted)}
-    .num{display:block; font-size:.9rem; color:var(--muted); margin-bottom:14px}
-    .tag{display:inline-block; font-size:.8rem; border:1px solid var(--fg); border-radius:999px; padding:2px 10px; margin-bottom:12px}
-    .tile .work-name{font-size:1.6rem; margin:0 0 6px; color:var(--fg)}
-    .more{margin-top:24px; text-align:center}
-
-    /* Footer */
-    footer{border-top:1px solid var(--line)}
-    footer .links{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
-    footer a{color:var(--muted); text-decoration:none}
-    footer a:hover{color:var(--fg)}
-    .tiny{color:var(--muted); font-size:0.9rem}
-    .company{width:100%; max-width:var(--max); margin:0; padding:0 20px 12px; color:var(--muted); font-size:0.85rem; font-style:normal; line-height:1.7}
-    .company a{color:var(--muted); text-decoration:underline}
-    .company a:hover{color:var(--fg)}
-
-    /* Accessibility skip link */
-    .skip{position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden}
-    .skip:focus{left:16px; top:16px; width:auto; height:auto; background:#fff; color:#000; padding:8px 10px; border-radius:10px}
-
-    /* Motion: the hero plays once on load and sections animate in once when scrolled to. The script adds .motion only when
-       motion is allowed, and nothing is hidden before it animates, so content is always visible. */
-    @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
-    @keyframes pop{0%{opacity:0; transform:translateY(18px) scale(.85)} 70%{opacity:1; transform:translateY(-4px) scale(1.03)} 100%{transform:none}}
-    .motion .hero .mascot{animation:pop .6s cubic-bezier(.2,.7,.2,1) both}
-    .motion .hero .word{animation:rise .5s .1s cubic-bezier(.2,.7,.2,1) both}
-    .motion .hero .word:nth-child(2){animation-delay:.18s}
-    .motion .hero .word:nth-child(3){animation-delay:.26s}
-    .motion .hero p{animation:rise .5s .35s cubic-bezier(.2,.7,.2,1) both}
-    .motion .hero .card{animation:rise .5s .55s cubic-bezier(.2,.7,.2,1) both}
-    .motion .reveal.in{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-    @media (prefers-reduced-motion: reduce){
-      *,*::before,*::after{animation:none !important; transition-duration:.01ms !important}
-      .btn:hover,.tile:hover,.brand:hover .brand-img,.btn:hover .arrow,.mascot:hover{transform:none}
-    }
-
-    /* Small screens: stack the grids, let the header wrap, and stop long lines (CIN, email) widening the page */
-    .wrap > *{min-width:0}
-    .company{overflow-wrap:anywhere}
-    @media (max-width: 860px){
-      .grid3{grid-template-columns:1fr 1fr}
-    }
-    @media (max-width: 600px){
-      .brand-img{height:40px}
-      .mascot{height:68px}
-      .foot{flex-wrap:wrap; justify-content:center}
-      nav{justify-content:center}
-      .grid3,.grid2{grid-template-columns:1fr}
-    }
-    @media (max-width: 360px){
-      nav{gap:6px}
-      nav .btn{padding:10px 12px; font-size:.9rem}
-      header .container{padding-inline:16px}
-      .brand-img{height:34px}
+    @media (max-width: 560px) { .nav a:not(.btn) { display: none; } .brand img { height: 32px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .strip ul { flex-wrap: wrap; width: auto; }
+      .strip li[aria-hidden] { display: none; }
+      .steps li { opacity: 1; }
     }
   </style>
 </head>
 <body>
-  <a href="#content" class="skip">Skip to content</a>
-  <div class="wrap">
-    <header>
-      <div class="container">
-        <a class="brand" href="/" aria-label="appobang Home">
-          <img src="/assets/panda-at-g.png" alt="appobang logo" class="brand-img" width="836" height="304" />
-        </a>
-        <nav aria-label="Primary">
-          <a class="btn alt" href="/about/">About Us</a>
-          <a class="btn" href="mailto:team@appobang.com">Contact</a>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="appobang home"><img src="/assets/panda-at-g.png" alt="appobang" width="836" height="304" /></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#how">How we work</a>
+        <a href="#work">Work</a>
+        <a href="/about/">About</a>
+        <a class="btn" href="mailto:team@appobang.com?subject=Project%20enquiry">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="wrap">
+        <div>
+          <h1 id="hero-h">Ideas t<span class="o">o</span> apps.</h1>
+          <p class="lede">Still running your business on <strong>paper registers and spreadsheets?</strong> We learn how your work is done today, then build software that removes the copying, the slow steps and the mistakes.</p>
+          <div class="actions">
+            <a class="btn" href="mailto:team@appobang.com?subject=Project%20enquiry">Start a project
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn quiet" href="#how">How we work</a>
+          </div>
+        </div>
+        <div class="figure">
+          <img class="peek" src="/assets/panda-head.png" alt="" width="238" height="240" />
+          <div class="wipe" data-wipe>
+            <svg viewBox="0 0 500 400" aria-hidden="true">
+              <g transform="rotate(-4 250 200)">
+                <rect x="90" y="40" width="320" height="330" rx="14" fill="var(--color-ground)" stroke="var(--color-ink)" stroke-width="3"/>
+                <path d="M120 80 q20 -14 40 0 t40 0 t40 0" fill="none" stroke="var(--color-ink)" stroke-width="3.5" stroke-linecap="round"/>
+                <g stroke="var(--color-line)" stroke-width="2"><path d="M116 116h270M116 156h270M116 196h270M116 236h270M116 276h270M116 316h270M196 100v232M300 100v232"/></g>
+                <g fill="none" stroke="var(--color-muted)" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M124 140 q8-8 16 0t16 0t16 0"/><path d="M206 140 q10-7 20 0t20 0t20 0"/><path d="M310 140 q10-7 20 0t20 0"/>
+                  <path d="M124 180 q8-8 16 0t16 0"/><path d="M206 180 q10-7 20 0t20 0t20 0t20 0"/><path d="M310 180 q10-7 20 0t20 0t16 0"/>
+                  <path d="M124 220 q8-8 16 0t16 0t16 0"/><path d="M206 220 q10-7 20 0t20 0"/><path d="M310 220 q10-7 20 0t20 0"/>
+                  <path d="M124 260 q8-8 16 0t16 0"/><path d="M206 260 q10-7 20 0t20 0t20 0"/><path d="M310 260 q10-7 20 0t20 0t16 0"/>
+                  <path d="M124 300 q8-8 16 0t16 0t16 0"/><path d="M206 300 q10-7 20 0t20 0t20 0t20 0"/><path d="M310 300 q10-7 20 0"/>
+                </g>
+                <path d="M300 236 l80 -40" stroke="var(--color-ink)" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M210 196 l60 60 M270 196 l-60 60" stroke="var(--color-ink)" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+              </g>
+            </svg>
+            <svg class="after" viewBox="0 0 500 400" aria-hidden="true">
+              <rect x="150" y="26" width="200" height="350" rx="34" fill="var(--color-ground)"/>
+              <rect x="215" y="40" width="70" height="10" rx="5" fill="oklch(0% 0 0)"/>
+              <path d="M172 82h100" stroke="oklch(0% 0 0)" stroke-width="6" stroke-linecap="round"/>
+              <g>
+                <rect x="168" y="104" width="164" height="54" rx="16" fill="oklch(96% 0 0)"/><circle cx="192" cy="131" r="11" fill="oklch(0% 0 0)"/><path d="M212 124h80M212 138h50" stroke="oklch(45% 0 0)" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="168" y="168" width="164" height="54" rx="16" fill="oklch(96% 0 0)"/><circle cx="192" cy="195" r="11" fill="oklch(0% 0 0)"/><path d="M212 188h70M212 202h56" stroke="oklch(45% 0 0)" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="168" y="232" width="164" height="54" rx="16" fill="oklch(96% 0 0)"/><circle cx="192" cy="259" r="11" fill="none" stroke="oklch(0% 0 0)" stroke-width="3"/><path d="M212 252h84M212 266h40" stroke="oklch(45% 0 0)" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="168" y="304" width="164" height="46" rx="23" fill="oklch(0% 0 0)"/><path d="M226 327h48" stroke="oklch(100% 0 0)" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <circle cx="352" cy="98" r="26" fill="var(--color-ground)" stroke="oklch(0% 0 0)" stroke-width="4"/><path d="M340 98 l8 8 16-17" fill="none" stroke="oklch(0% 0 0)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="tag l">Your register</span>
+            <span class="tag r">Your app</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Wipe from the paper register to the app" />
+            <div class="handle" aria-hidden="true"><span class="knob"><svg viewBox="0 0 34 34"><path d="M12 10 l-6 7 6 7 M22 10 l6 7 -6 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </div>
+          <p class="hint">Drag across: the same work, before and after.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="field ink patch" aria-labelledby="field-h">
+      <div class="wrap">
+        <div>
+          <h2 id="field-h" class="split">Where the time goes</h2>
+          <p class="reveal">Every copy from a register to a spreadsheet is a little pile of work. We find where it piles up highest, and start there.</p>
+          <p class="read reveal" aria-hidden="true">Point at the field <output data-hl-read="terrain"></output></p>
+        </div>
+        <div data-hl-stage="terrain" data-hairline-theme="dark"></div>
+      </div>
+    </section>
+
+    <section class="tray" aria-labelledby="tray-h">
+      <div class="wrap">
+        <div>
+          <h2 id="tray-h" class="split">Every record, one card</h2>
+          <p class="reveal">Point at a card to pull it out. In the app, finding a record works the same way.</p>
+          <p class="read reveal" aria-hidden="true">Point at a card <output data-hl-read="register"></output></p>
+        </div>
+        <div data-hl-stage="register"></div>
+      </div>
+    </section>
+
+    <div class="strip" aria-label="What we work with">
+      <ul>
+        <li>iOS (Swift)</li><li>Android (Kotlin)</li><li>Flutter</li><li>React Native</li><li>Web apps</li><li>Backend and APIs</li><li>UI and UX</li><li>OCR and automation</li>
+        <li aria-hidden="true">iOS (Swift)</li><li aria-hidden="true">Android (Kotlin)</li><li aria-hidden="true">Flutter</li><li aria-hidden="true">React Native</li><li aria-hidden="true">Web apps</li><li aria-hidden="true">Backend and APIs</li><li aria-hidden="true">UI and UX</li><li aria-hidden="true">OCR and automation</li>
+      </ul>
+    </div>
+
+    <section class="story" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <h2 id="how-h" class="split">From your register to your app</h2>
+        <p class="sub reveal">Bring the register you use today. We start from there.</p>
+        <div class="grid">
+          <div class="stage" aria-hidden="true">
+            <svg class="st" data-step="4" viewBox="0 0 360 480">
+              <g class="paper">
+                <rect x="40" y="30" width="280" height="400" rx="18" fill="var(--color-ground)" stroke="var(--color-ink)" stroke-width="2.5"/>
+                <circle cx="70" cy="64" r="7" fill="none" stroke="var(--color-ink)" stroke-width="2"/>
+                <circle cx="70" cy="396" r="7" fill="none" stroke="var(--color-ink)" stroke-width="2"/>
+                <path d="M100 70 q20 -12 40 0 t40 0 t40 0" fill="none" stroke="var(--color-ink)" stroke-width="3" stroke-linecap="round"/>
+                <g stroke="var(--color-line)" stroke-width="1.5">
+                  <line x1="96" y1="110" x2="296" y2="110"/><line x1="96" y1="150" x2="296" y2="150"/><line x1="96" y1="190" x2="296" y2="190"/>
+                  <line x1="96" y1="230" x2="296" y2="230"/><line x1="96" y1="270" x2="296" y2="270"/><line x1="96" y1="310" x2="296" y2="310"/><line x1="96" y1="350" x2="296" y2="350"/>
+                  <line x1="170" y1="96" x2="170" y2="364"/>
+                </g>
+                <g fill="none" stroke="var(--color-muted)" stroke-width="2" stroke-linecap="round">
+                  <path d="M104 132 q8 -8 16 0 t16 0 t14 0"/><path d="M180 132 q10 -6 20 0 t20 0 t20 0 t20 0"/>
+                  <path d="M104 172 q8 -8 16 0 t16 0"/><path d="M180 172 q10 -6 20 0 t20 0 t20 0"/>
+                  <path d="M104 212 q8 -8 16 0 t16 0 t14 0"/><path d="M180 212 q10 -6 20 0 t20 0 t20 0 t20 0 t10 0"/>
+                  <path d="M104 252 q8 -8 16 0 t16 0"/><path d="M180 252 q10 -6 20 0 t20 0"/>
+                  <path d="M104 292 q8 -8 16 0 t16 0 t14 0"/><path d="M180 292 q10 -6 20 0 t20 0 t20 0 t20 0"/>
+                  <path d="M104 332 q8 -8 16 0 t16 0"/><path d="M180 332 q10 -6 20 0 t20 0 t20 0"/>
+                </g>
+                <g class="hl"><rect x="92" y="196" width="210" height="30" rx="8" fill="var(--color-ink)" opacity=".14"/>
+                  <circle cx="300" cy="240" r="26" fill="none" stroke="var(--color-ink)" stroke-width="3"/><path d="M318 258 l22 22" stroke="var(--color-ink)" stroke-width="5" stroke-linecap="round"/></g>
+                <g class="plan">
+                  <rect x="200" y="300" width="150" height="150" rx="16" fill="var(--color-ink)"/>
+                  <g fill="none" stroke="var(--color-ground)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="218" y="324" width="16" height="16" rx="4"/><path d="M222 332 l4 4 7-8"/><path d="M246 332 h84"/>
+                    <rect x="218" y="364" width="16" height="16" rx="4"/><path d="M222 372 l4 4 7-8"/><path d="M246 372 h66"/>
+                    <rect x="218" y="404" width="16" height="16" rx="4"/><path d="M246 412 h78"/>
+                  </g>
+                </g>
+              </g>
+              <g class="phone">
+                <rect x="90" y="20" width="180" height="380" rx="34" fill="var(--color-ground)" stroke="var(--color-ink)" stroke-width="3"/>
+                <rect x="150" y="34" width="60" height="10" rx="5" fill="var(--color-ink)"/>
+                <path d="M110 80 h90" stroke="var(--color-ink)" stroke-width="5" stroke-linecap="round"/>
+                <g class="row"><rect x="106" y="104" width="148" height="52" rx="14" fill="var(--color-soft)" stroke="var(--color-line)"/><circle cx="128" cy="130" r="10" fill="var(--color-ink)"/><path d="M146 124 h70 M146 138 h44" stroke="var(--color-muted)" stroke-width="3" stroke-linecap="round"/></g>
+                <g class="row"><rect x="106" y="166" width="148" height="52" rx="14" fill="var(--color-soft)" stroke="var(--color-line)"/><circle cx="128" cy="192" r="10" fill="none" stroke="var(--color-ink)" stroke-width="3"/><path d="M146 186 h80 M146 200 h36" stroke="var(--color-muted)" stroke-width="3" stroke-linecap="round"/></g>
+                <g class="row"><rect x="106" y="228" width="148" height="52" rx="14" fill="var(--color-soft)" stroke="var(--color-line)"/><circle cx="128" cy="254" r="10" fill="var(--color-ink)"/><path d="M146 248 h60 M146 262 h50" stroke="var(--color-muted)" stroke-width="3" stroke-linecap="round"/></g>
+                <g class="row"><rect x="106" y="300" width="148" height="44" rx="22" fill="var(--color-ink)"/><path d="M160 322 h40" stroke="var(--color-ground)" stroke-width="4" stroke-linecap="round"/></g>
+                <g class="tick"><circle cx="262" cy="96" r="26" fill="var(--color-ink)"/><path d="M250 96 l8 8 16-17" fill="none" stroke="var(--color-ground)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+              </g>
+              <image class="pandaimg" href="/assets/panda-head.png" x="18" y="330" width="110" height="111"/>
+            </svg>
+          </div>
+          <ol class="steps">
+            <li data-step="1"><span class="n">1</span><h3>We learn your process</h3><p>We sit with the people who do the work and follow one task from start to finish, including every copy between forms and registers.</p></li>
+            <li data-step="2"><span class="n">2</span><h3>We show you the plan</h3><p>Before any code, you get a plain description of what the software will do, the steps it replaces and its cost.</p></li>
+            <li data-step="3"><span class="n">3</span><h3>We build and test with your team</h3><p>Small parts, each tested by the people who will use it. Your old records come in, so nothing starts from zero.</p></li>
+            <li data-step="4"><span class="n">4</span><h3>We hand it over and stay</h3><p>Your team gets trained, the software goes live, and we keep adjusting it as your work changes.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="build ink patch" aria-labelledby="build-h">
+      <div class="wrap">
+        <h2 id="build-h" class="split">What we build</h2>
+        <div class="acc">
+          <details open>
+            <summary><svg class="ico" viewBox="0 0 72 72" aria-hidden="true"><rect x="20" y="6" width="32" height="60" rx="8"/><path d="M31 13h10M27 26h18M27 34h12M27 42h16"/><circle cx="36" cy="57" r="2.5"/></svg><h3>Mobile apps</h3><span class="plus" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+            <div class="body"><div><p>iOS, Android and cross-platform apps for customers, field teams and operations.</p><ul><li>Swift</li><li>Kotlin</li><li>Flutter</li><li>React Native</li></ul></div></div>
+          </details>
+          <details>
+            <summary><svg class="ico" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="28"/><path d="M8 36h56M36 8c10 9 10 47 0 56M36 8c-10 9-10 47 0 56"/></svg><h3>Web platforms</h3><span class="plus" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+            <div class="body"><div><p>Sites and web systems for education, commerce and services.</p><ul><li>Web apps</li><li>Backend and APIs</li><li>UI and UX</li></ul></div></div>
+          </details>
+          <details>
+            <summary><svg class="ico" viewBox="0 0 72 72" aria-hidden="true"><path d="M14 8h30l14 14v42H14z"/><path d="M44 8v14h14"/><path d="M6 40h60"/><path d="M22 30h20M22 50h24"/></svg><h3>Automation tools</h3><span class="plus" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+            <div class="body"><div><p>OCR, reporting and internal tools that take repetitive work off your team.</p><ul><li>OCR</li><li>Reports</li><li>Internal tools</li></ul></div></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <h2 id="work-h" class="split">Selected work</h2>
+        <div class="rows">
+          <a href="https://lemyte.com" class="reveal"><div><span class="kind">A DXOCTAGON product</span><span class="name">Lemyte</span></div><p>A GATE exam practice platform with timed mock tests, worked solutions and topic-wise reports.</p></a>
+          <a href="/about/#portfolio" class="reveal"><div><span class="kind">Client work</span><span class="name">CAMSPay</span></div><p>An OCR tool that finds and crops NACH mandates from mixed scanned bundles, with a strict pass or fail check.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="call reveal" aria-labelledby="call-h">
+      <img class="peeker" src="/assets/panda-mark.png" alt="" width="484" height="312" />
+      <div class="box ink">
+        <div class="wrap">
+          <h2 id="call-h">Show us one paper register</h2>
+          <p>Tell us how one job is done today. We'll tell you what software could take off your team's hands, and what it would cost.</p>
+          <div class="actions">
+            <a class="btn magnet" href="mailto:team@appobang.com?subject=Project%20enquiry">team@appobang.com</a>
+            <a class="btn quiet" href="tel:+918778695978">+91 87786 95978</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot ink">
+    <div class="wrap">
+      <div class="row">
+        <p>© <span data-year>2026</span> appobang</p>
+        <nav class="links" aria-label="Footer">
+          <a href="/about/">About us</a>
+          <a href="mailto:team@appobang.com">team@appobang.com</a>
+          <a href="https://www.linkedin.com/company/appobang" rel="noopener noreferrer" target="_blank">LinkedIn</a>
         </nav>
       </div>
-    </header>
-
-    <main id="content">
-      <div class="container hero">
-        <img src="/assets/panda-head.png" alt="" class="mascot" width="238" height="240" />
-        <h1><span class="word">Ideas</span> <span class="word">to</span> <span class="word">apps.</span></h1>
-        <p>
-          Still running your business on paper registers and spreadsheets? We learn how your work is done today, then build
-          software that removes the copying, the slow steps and the mistakes.
-        </p>
-        <div class="cta">
-          <a class="btn" href="mailto:team@appobang.com?subject=Project%20Enquiry%20-%20appobang">Start a project <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-
-        <section class="card" id="work" aria-label="Capabilities">
-          <span class="pill">iOS (Swift)</span>
-          <span class="pill">Android (Kotlin)</span>
-          <span class="pill">Flutter / React Native</span>
-          <span class="pill">Web apps</span>
-          <span class="pill">Backend &amp; APIs</span>
-          <span class="pill">UI/UX</span>
-        </section>
-      </div>
-
-      <section class="container block reveal" aria-labelledby="build-h">
-        <h2 id="build-h">What we build</h2>
-        <p class="sub">Software shaped around how your business actually runs.</p>
-        <div class="grid3">
-          <div class="tile">
-            <span class="num">01</span>
-            <h3>Mobile apps</h3>
-            <p>iOS, Android and cross-platform apps for customers, field teams and operations.</p>
-          </div>
-          <div class="tile">
-            <span class="num">02</span>
-            <h3>Web platforms</h3>
-            <p>Sites and web systems for education, commerce and services.</p>
-          </div>
-          <div class="tile">
-            <span class="num">03</span>
-            <h3>Automation tools</h3>
-            <p>OCR, reporting and internal tools that take repetitive work off your team.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="container block reveal" aria-labelledby="how-h">
-        <h2 id="how-h">How we work</h2>
-        <p class="sub">You don't need a technical brief. You need someone who understands your process.</p>
-        <div class="grid2">
-          <div class="tile">
-            <span class="num">01</span>
-            <h3>We learn your process</h3>
-            <p>We sit with the people who do the work and follow one task from start to finish: the forms, the registers, the copying between them. We note where time goes and where mistakes happen.</p>
-          </div>
-          <div class="tile">
-            <span class="num">02</span>
-            <h3>We show you the plan</h3>
-            <p>You get a plain description of what the software will do, which steps it replaces and what it will cost, before we write any code.</p>
-          </div>
-          <div class="tile">
-            <span class="num">03</span>
-            <h3>We build and test with your team</h3>
-            <p>We build in small parts and test each one with the people who will use it. Your old records come in, so nothing starts from zero.</p>
-          </div>
-          <div class="tile">
-            <span class="num">04</span>
-            <h3>We hand it over and stay</h3>
-            <p>Your team gets trained, the software goes live, and we fix problems and adjust it as your work changes.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="container block reveal" aria-labelledby="selected-h">
-        <h2 id="selected-h">Selected work</h2>
-        <p class="sub">Built for our parent company, DXOCTAGON, and for clients.</p>
-        <div class="grid2">
-          <div class="tile">
-            <span class="tag">A DXOCTAGON product</span>
-            <p class="work-name">Lemyte</p>
-            <p>A GATE exam practice platform with timed mock tests, worked solutions and topic-wise reports.</p>
-          </div>
-          <div class="tile">
-            <span class="tag">Client work</span>
-            <p class="work-name">CAMSPay</p>
-            <p>An OCR tool that finds and crops NACH mandates from mixed scanned bundles, with a strict PASS/FAIL check.</p>
-          </div>
-        </div>
-        <div class="more"><a class="btn alt" href="/about/#portfolio">More about our work <span class="arrow" aria-hidden="true">→</span></a></div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container foot">
-        <div class="tiny">© <span id="y"></span> appobang</div>
-        <div class="links">
-          <a href="mailto:team@appobang.com">team@appobang.com</a>
-          <a href="https://www.linkedin.com/company/appobang" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </div>
       <address class="company">
-        appobang is run by <a href="https://dxoctagon.com"><strong>DXOCTAGON (OPC) PRIVATE LIMITED</strong></a><br />
-        (One Person Company)<br />
-        C/o KCG Innovation Incubation and Entrepreneurship Centre, KCG College of Technology,
-        Karapakkam, Chennai 600097, Tamil Nadu, India · CIN U62090TN2026OPC192930 · GSTIN 33AAMCD6911G1ZQ<br />
-        Phone <a href="tel:+916374532076">+91 63745 32076</a> · Email <a href="mailto:team@appobang.com">team@appobang.com</a> ·
-        Queries and grievances: Devputra (Director)
+        appobang is run by <a href="https://dxoctagon.com"><strong>DXOCTAGON (OPC) PRIVATE LIMITED</strong></a> (One Person Company).<br />
+        C/o KCG Innovation Incubation and Entrepreneurship Centre, KCG College of Technology, Karapakkam, Chennai 600097, Tamil Nadu, India.<br />
+        CIN U62090TN2026OPC192930. GSTIN 33AAMCD6911G1ZQ. Phone <a href="tel:+918778695978">+91 87786 95978</a>. Email <a href="mailto:team@appobang.com">team@appobang.com</a>.<br />
+        Queries and grievances: Devputra (Director).
       </address>
-    </footer>
-  </div>
+      <p class="credit">Line figures: Hairline by Lucas Marques (MIT). Type: Appobang Round, from Fredoka (SIL OFL).</p>
+    </div>
+  </footer>
+
   <script>
-    document.getElementById('y').textContent=new Date().getFullYear();
-    (function(){
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-      document.documentElement.classList.add('motion');
-      var io=new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      },{threshold:0.12});
-      document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+    /* Section headings that come out of a blur, word by word, when they scroll in (v2). Plain text without script. */
+    document.querySelectorAll(".split").forEach((h) => {
+      const words = h.textContent.trim().split(/\s+/);
+      h.setAttribute("aria-label", h.textContent.trim());
+      h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(" ");
+      h.classList.add("reveal");
+    });
+  </script>
+  <script src="/assets/site/site.js"></script>
+  <script>
+    (() => {
+      /* The wipe works with or without motion: the range input drives it (keyboard too). */
+      const wipe = document.querySelector("[data-wipe]"), input = wipe.querySelector("input");
+      const set = (v) => wipe.style.setProperty("--x", v + "%");
+      input.addEventListener("input", () => set(input.value));
+      input.addEventListener("pointerdown", () => wipe.classList.add("drag"));
+      addEventListener("pointerup", () => wipe.classList.remove("drag"));
+      set(input.value);
+      if (window.appobangStill) return;
+
+      /* On first view the wipe sweeps once to show it can be dragged, unless someone touches it first. */
+      let touched = false;
+      wipe.addEventListener("pointerdown", () => { touched = true; }, { once: true });
+      input.addEventListener("keydown", () => { touched = true; }, { once: true });
+      new IntersectionObserver((es, io) => {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        const keys = [[0, 50], [900, 86], [1900, 14], [2900, 50]], t0 = performance.now();
+        const ease = (t) => 1 - Math.pow(1 - t, 3);
+        (function step(now) {
+          if (touched) return;
+          const t = now - t0;
+          let i = 0; while (i < keys.length - 2 && t > keys[i + 1][0]) i++;
+          const [ta, va] = keys[i], [tb, vb] = keys[i + 1];
+          const v = va + (vb - va) * ease(Math.min(1, Math.max(0, (t - ta) / (tb - ta))));
+          input.value = String(Math.round(v)); set(v.toFixed(1));
+          if (t < keys[keys.length - 1][0]) requestAnimationFrame(step);
+        })(t0);
+      }, { threshold: 0.6 }).observe(wipe);
+
+      /* Scroll story: the step in the middle of the screen sets the drawing's state. */
+      const st = document.querySelector(".st"), steps = document.querySelectorAll(".steps li");
+      if (matchMedia("(min-width: 901px)").matches) {
+        st.setAttribute("data-step", "1");
+        const so = new IntersectionObserver((es) => {
+          es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            steps.forEach((li) => li.classList.toggle("on", li === e.target));
+            st.setAttribute("data-step", e.target.dataset.step);
+          });
+        }, { rootMargin: "-45% 0px -45% 0px" });
+        steps.forEach((li) => so.observe(li));
+      }
+
+      /* The email button leans toward the pointer when it is near. */
+      const mag = document.querySelector(".magnet");
+      mag.addEventListener("pointermove", (e) => { const r = mag.getBoundingClientRect(); mag.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .25).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * .35).toFixed(1)}px)`; });
+      mag.addEventListener("pointerleave", () => { mag.style.transform = ""; });
     })();
   </script>
+  <script src="/assets/site/hairline/kernel.js"></script>
+  <script>
+    /* appobang: v1's Hairline host, changed to mount each figure into its own [data-hl-stage="name"]. */
+    window.hairline = (figure) => {
+      const stage = document.querySelector(`[data-hl-stage="${figure.name}"]`);
+      if (!stage) return;
+      const out = document.querySelector(`[data-hl-read="${figure.name}"]`);
+      const [lo, mid] = figure.range;
+      HL.inject(document);
+      stage.setAttribute("data-hairline", figure.name);
+      stage.setAttribute("role", "img");
+      stage.setAttribute("aria-label", figure.means);
+      const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+      let text = "rest";
+      const read = {
+        get textContent() { return text; },
+        set textContent(v) { text = v == null ? "" : String(v); if (out) out.textContent = text; },
+      };
+      figure.mount({ stage, svg, read }, mid ?? lo);
+      if (out && !out.textContent) out.textContent = text;
+      if (HL.reducedMotion() || !("IntersectionObserver" in window)) return;
+      let touched = false, played = false, lap = null;
+      stage.addEventListener("pointerenter", () => { touched = true; if (lap) lap.stop(); }, { once: true });
+      new IntersectionObserver((es, io) => {
+        if (!es[0].isIntersecting || touched || played) return;
+        played = true; io.disconnect();
+        lap = HL.tour(stage, figure.tour || HL.LAP, () => {});
+      }, { threshold: 0.6 }).observe(stage);
+    };
+  </script>
+  <!-- modules, so the two figures' top-level names don't collide -->
+  <script src="/assets/site/hairline/hl-terrain.js"></script>
+  <script src="/assets/site/hairline/hl-register.js"></script>
 </body>
 </html>
